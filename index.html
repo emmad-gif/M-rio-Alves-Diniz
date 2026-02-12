@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Escola Mário Alves Diniz</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: white;
+}
+
+header {
+    background-color: #ff6600;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #ffa64d;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 30px;
+}
+
+h2 {
+    color: #ff6600;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+img {
+    width: 45%;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #ff6600;
+    color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+footer {
+    background-color: #ff6600;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Escola Municipal Mário Alves Diniz</h1>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#horarios">Horários</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<section id="inicio" class="container">
+    <h2>Bem-vindo</h2>
+    <p>Bem-vindo ao site oficial da Escola Municipal Mário Alves Diniz.</p>
+</section>
+
+<section id="horarios" class="container">
+    <h2>Horário de Funcionamento</h2>
+
+    <p><strong>Turno Matutino:</strong> 07h às 11h30</p>
+    <p><strong>Turno Vespertino:</strong> 13h às 17h30</p>
+
+   <h2>Horário Escolar</h2>
+
+<h2>Horário Escolar</h2>
+
+<select id="nivelSelect" onchange="renderNivel()">
+  <option value="fund1">Fundamental 1</option>
+  <option value="fund2tarde">Fundamental 2 - Tarde</option>
+  <option value="fund2integral">Fundamental 2 - Integral</option>
+</select>
+
+<select id="turmaSelect" onchange="renderTabela()"></select>
+
+<div id="tabelaHorario"></div>
+
+
+
+
+</section>
+
+<section id="fotos" class="container">
+    <h2>Fotos da Escola</h2>
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+</section>
+
+<script>
+
+const turmas = {
+  fund1: ["1º Ano","2º Ano","3º Ano-A","3º Ano-B","4º Ano-A","4º Ano-B","5º Ano"],
+  fund2tarde: ["6 Ano-A","6º Ano-B","7º Ano","8º Ano","9º Ano"],
+  fund2integral: ["6 Ano-A","6º Ano-B","7º Ano","8º Ano"],
+};
+
+const horarios = {
+
+  fund1: {
+
+    "1º Ano":{
+      SEG:["PORTUGUÊS","PORTUGUÊS","PORTUGUÊS","GEOGRAFIA","GEOGRAFIA"],
+      TER:["LEITURA","CIÊNCIAS","CIÊNCIAS","MATEMÁTICA","MATEMÁTICA"],
+      QUA:["LEITURA","CIÊNCIAS","CIÊNCIAS","HISTÓRIA","HISTÓRIA"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    },
+
+    "2º Ano":{
+      SEG:["PORTUGUÊS","PORTUGUÊS","PORTUGUÊS","GEOGRAFIA","GEOGRAFIA"],
+      TER:["LEITURA","CIÊNCIAS","CIÊNCIAS","GEOGRAFIA","GEOGRAFIA"],
+      QUA:["LEITURA","CIÊNCIAS","CIÊNCIAS","MATEMÁTICA","MATEMÁTICA"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","CIÊNCIAS"],
+      SEX:["PRODUÇÃO TEXTUAL","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","MATEMÁTICA"]
+    },
+
+    "3º Ano-A":{
+      SEG:["PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","GEOGRAFIA","GEOGRAFIA"],
+      TER:["CIÊNCIAS","CIÊNCIAS","PORTUGUÊS","PORTUGUÊS","LEITURA"],
+      QUA:["HISTÓRIA","HISTÓRIA","MATEMÁTICA","MATEMÁTICA","PORTUGUÊS"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","CIÊNCIAS","GEOGRAFIA","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    },
+
+ "3º Ano-B":{
+      SEG:["PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","GEOGRAFIA","GEOGRAFIA"],
+      TER:["CIÊNCIAS","CIÊNCIAS","PORTUGUÊS","PORTUGUÊS","LEITURA"],
+      QUA:["HISTÓRIA","HISTÓRIA","MATEMÁTICA","MATEMÁTICA","PORTUGUÊS"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","CIÊNCIAS","GEOGRAFIA","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    },
+
+    "4º Ano-A":{
+      SEG:["PORTUGUÊS","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","GEOGRAFIA"],
+      TER:["CIÊNCIAS","CIÊNCIAS","HISTÓRIA","HISTÓRIA","PORTUGUÊS"],
+      QUA:["MATEMÁTICA","MATEMÁTICA","INGLÊS","INGLÊS","PORTUGUÊS"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","GEOGRAFIA","CIÊNCIAS","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    },
+
+    "4º Ano-B":{
+      SEG:["PORTUGUÊS","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","GEOGRAFIA"],
+      TER:["CIÊNCIAS","CIÊNCIAS","HISTÓRIA","HISTÓRIA","PORTUGUÊS"],
+      QUA:["MATEMÁTICA","MATEMÁTICA","INGLÊS","INGLÊS","PORTUGUÊS"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","GEOGRAFIA","CIÊNCIAS","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    },
+
+    "5º Ano":{
+      SEG:["PORTUGUÊS","PORTUGUÊS","MATEMÁTICA","MATEMÁTICA","GEOGRAFIA"],
+      TER:["CIÊNCIAS","CIÊNCIAS","HISTÓRIA","HISTÓRIA","PORTUGUÊS"],
+      QUA:["MATEMÁTICA","MATEMÁTICA","INGLÊS","INGLÊS","PORTUGUÊS"],
+      QUI:["PROD. TEXTUAL","PORTUGUÊS","GEOGRAFIA","CIÊNCIAS","MATEMÁTICA"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","E.RELIGIOSO","ARTES","ARTES"]
+    }
+
+  },
+
+  fund2tarde:{
+    "6 Ano-A":{
+      SEG:["PROJETOS I.","PROJETOS I.","HISTÓRIA","CIÊNCIAS","CIÊNCIAS"],
+      TER:["CIÊNCIAS","PORTUGUÊS","ARTES","ARTES","HISTÓRIA"],
+      QUA:["PORTUGUÊS","PORTUGUÊS","INGLÊS","GEOGRAFIA","GEOGRAFIA"],
+      QUI:["HISTÓRIA","HISTÓRIA","INGLÊS","CIÊNCIAS","PORTUGUÊS"],
+      SEX:["ED. FÍSICA","ED. FÍSICA","LEITURA","LEITURA","LEITURA"]
+    }
+  },
+
+  fund2integral:{
+    "6A":{
+      SEG:["E.RELIGIOSO","ED.CIDADANIA","L.MATEMÁTICO","L.MATEMÁTICO","L.MATEMÁTICO"],
+      TER:["MATEMÁTICA","MATEMÁTICA","ED.CULTURAL","ED.CULTURAL","ED.CIDADANIA"],
+      QUA:["MATEMÁTICA","MATEMÁTICA","P.ESPORTIVA","P.ESPORTIVA","ED.CIDADANIA"]
+    }
+  }
+
+};
+
+function renderNivel(){
+  const nivel = document.getElementById("nivelSelect").value;
+  const turmaSelect = document.getElementById("turmaSelect");
+
+  turmaSelect.innerHTML = "";
+
+  turmas[nivel].forEach(turma=>{
+    turmaSelect.innerHTML += `<option value="${turma}">${turma}</option>`;
+  });
+
+  renderTabela();
+}
+
+function renderTabela(){
+  const nivel = document.getElementById("nivelSelect").value;
+  const turma = document.getElementById("turmaSelect").value;
+
+  const dados = horarios[nivel][turma];
+  const dias = Object.keys(dados);
+
+  let html = `
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>AULA</th>
+      ${dias.map(d=>`<th>${d}</th>`).join("")}
+    </tr>
+  `;
+
+  for(let i=0;i<5;i++){
+    html += "<tr>";
+    html += `<td>${i+1}ª AULA</td>`;
+    dias.forEach(d=>{
+      html += `<td>${dados[d][i] || ""}</td>`;
+    });
+    html += "</tr>";
+  }
+
+  html += "</table>";
+
+  document.getElementById("tabelaHorario").innerHTML = html;
+}
+
+renderNivel();
+
+</script>
+
+
+
+
+</body>
+</html>
